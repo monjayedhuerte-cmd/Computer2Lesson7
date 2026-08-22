@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Computer 2 • Starting Up the Computer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="boot-screen" id="bootScreen">
+    <div class="boot-logo">C2<span>OS</span></div>
+    <div class="boot-line"></div>
+    <p>Preparing your Computer 2 Learning Lab...</p>
+    <div class="loading"><span></span></div>
+  </div>
+
+  <header class="topbar">
+    <button class="brand" onclick="showPage('home')">
+      <span class="brand-icon">⌘</span>
+      <span><b>COMPUTER 2</b><small>START-UP LAB</small></span>
+    </button>
+    <div class="status">
+      <span class="status-dot"></span>
+      <span id="systemStatus">SYSTEM READY</span>
+    </div>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="student-card">
+      <div class="avatar">👩‍💻</div>
+      <div>
+        <strong>Explorer</strong>
+        <small>Learner Mode</small>
+      </div>
+    </div>
+    <nav>
+      <button class="nav-item active" data-page="home" onclick="showPage('home')">⌂ <span>Mission Control</span></button>
+      <button class="nav-item" data-page="explore" onclick="showPage('explore')">◈ <span>Explore</span></button>
+      <button class="nav-item" data-page="bootlab" onclick="showPage('bootlab')">⏻ <span>Boot Lab</span></button>
+      <button class="nav-item" data-page="types" onclick="showPage('types')">↻ <span>Cold vs Warm</span></button>
+      <button class="nav-item" data-page="steps" onclick="showPage('steps')">▦ <span>Boot Steps</span></button>
+      <button class="nav-item" data-page="login" onclick="showPage('login')">▣ <span>Login Lab</span></button>
+      <button class="nav-item" data-page="games" onclick="showPage('games')">★ <span>Challenge Zone</span></button>
+      <button class="nav-item" data-page="sources" onclick="showPage('sources')">▤ <span>Book Explorer</span></button>
+      <button class="nav-item" data-page="teacher" onclick="showPage('teacher')">⚙ <span>Facilitator Panel</span></button>
+    </nav>
+    <div class="progress-card">
+      <div class="progress-head"><span>Learning Progress</span><b id="progressText">0%</b></div>
+      <div class="progress-bar"><span id="progressBar"></span></div>
+      <small>Complete activities to unlock badges.</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="page active" id="home">
+      <div class="hero">
+        <div>
+          <span class="eyebrow">COMPUTER 2 • LESSON 7</span>
+          <h1>Starting Up<br><span>the Computer</span></h1>
+          <p class="hero-copy">You are the explorer. Your teacher is your facilitator. Discover what happens inside a computer when you press the power button, restart, log in, and shut down.</p>
+          <div class="hero-actions">
+            <button class="primary" onclick="showPage('bootlab')">▶ Start the Boot Lab</button>
+            <button class="ghost" onclick="showPage('explore')">Explore first</button>
+          </div>
+        </div>
+        <div class="hero-computer">
+          <div class="monitor">
+            <div class="screen">
+              <div class="screen-title">C3_OS</div>
+              <div class="screen-center">READY<span>_</span></div>
+              <div class="screen-bottom">POWER • BIOS • OS • USER</div>
+            </div>
+            <div class="stand"></div>
+          </div>
+          <div class="keyboard">▦ ▦ ▦ ▦ ▦ ▦ ▦ ▦</div>
+        </div>
+      </div>
+
+      <div class="mission-grid">
+        <article class="mission-card">
+          <span class="num">01</span><h3>Define</h3><p>Explain what <b>booting</b> means.</p>
+        </article>
+        <article class="mission-card">
+          <span class="num">02</span><h3>Identify</h3><p>Distinguish <b>cold boot</b> and <b>warm boot</b>.</p>
+        </article>
+        <article class="mission-card">
+          <span class="num">03</span><h3>Demonstrate</h3><p>Show the basic process of starting and restarting a computer.</p>
+        </article>
+        <article class="mission-card">
+          <span class="num">04</span><h3>Manage</h3><p>Practice <b>logging in, logging out,</b> and <b>shutting down</b>.</p>
+        </article>
+      </div>
+
+      <div class="tip-strip">
+        <span>💡</span>
+        <div><b>Explorer rule:</b> Don't just memorize. Predict what will happen, test your idea in the simulator, then explain why.</div>
+      </div>
+    </section>
+
+    <section class="page" id="explore">
+      <div class="section-head">
+        <div><span class="eyebrow">DISCOVER</span><h2>What is Booting?</h2></div>
+        <span class="chip">Think • Try • Explain</span>
+      </div>
+      <div class="definition-card">
+        <div class="definition-icon">⏻</div>
+        <div>
+          <h3>Booting</h3>
+          <p>Booting is the <strong>process of starting a computer</strong>. When a computer starts, software such as the operating system must be loaded into memory before the computer can execute commands.</p>
+        </div>
+      </div>
+
+      <div class="explore-grid">
+        <div class="concept-stack">
+          <button class="concept active" onclick="openConcept('cpu',this)"><span>01</span><b>CPU wakes up</b><small>The processor begins the start-up process.</small></button>
+          <button class="concept" onclick="openConcept('bios',this)"><span>02</span><b>BIOS checks</b><small>BIOS performs an initial check.</small></button>
+          <button class="concept" onclick="openConcept('os',this)"><span>03</span><b>Operating System loads</b><small>The OS is loaded into main memory.</small></button>
+          <button class="concept" onclick="openConcept('drivers',this)"><span>04</span><b>Devices become ready</b><small>Drivers help peripheral devices function.</small></button>
+          <button class="concept" onclick="openConcept('bootdevice',this)"><span>05</span><b>Boot device</b><small>A device that contains what is needed to start the computer.</small></button>
+        </div>
+        <div class="concept-display" id="conceptDisplay">
+          <div class="display-icon">🧠</div>
+          <h3>The CPU wakes up</h3>
+          <p>When the CPU is first switched on, the computer still needs software in memory before it can execute commands.</p>
+          <div class="micro-question">
+            <span>THINK</span>
+            <p>Why can't a computer simply start doing your work the instant you press the button?</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="vocab">
+        <div class="vocab-title"><span>ABC</span><div><h3>Vocabulary Dock</h3><small>Tap a word to reveal a learner-friendly meaning.</small></div></div>
+        <div class="vocab-grid">
+          <button onclick="defineWord('Booting','The process of starting a computer.')">Booting</button>
+          <button onclick="defineWord('BIOS','Basic Input/Output System; it performs an initial check during start-up.')">BIOS</button>
+          <button onclick="defineWord('CPU','Central Processing Unit—the processor that carries out instructions.')">CPU</button>
+          <button onclick="defineWord('Operating System','System software that manages the computer and lets you use programs.')">Operating System</button>
+          <button onclick="defineWord('Memory','The place where working instructions and data can be held while the computer operates.')">Memory</button>
+          <button onclick="defineWord('Driver','Software that helps the operating system communicate with peripheral devices.')">Driver</button>
+          <button onclick="defineWord('Boot Device','A device used to load the operating system or start-up files.')">Boot Device</button>
+          <button onclick="defineWord('Peripheral','A device connected to a computer, such as a keyboard or mouse.')">Peripheral</button>
+        </div>
+        <div class="definition-pop" id="definitionPop">Choose a vocabulary word.</div>
+      </div>
+    </section>
+
+    <section class="page" id="bootlab">
+      <div class="section-head">
+        <div><span class="eyebrow">SIMULATION</span><h2>Boot Lab</h2></div>
+        <span class="chip">Hands-on Practice</span>
+      </div>
+      <div class="lab-layout">
+        <div class="lab-computer">
+          <div class="lab-monitor">
+            <div class="lab-screen" id="labScreen">
+              <div class="terminal-top">C3-STARTUP TERMINAL <span>● ● ●</span></div>
+              <div class="terminal-body" id="terminalBody">
+                <div class="big-terminal">SYSTEM OFF</div>
+                <div>Press the power button to begin.</div>
+              </div>
+            </div>
+          </div>
+          <div class="power-ring" onclick="startBoot()" title="Power button">⏻</div>
+          <div class="lab-base"></div>
+        </div>
+        <div class="lab-panel">
+          <div class="panel-title"><span>BOOT CONSOLE</span><span id="bootModeBadge">OFF</span></div>
+          <div class="console-log" id="consoleLog">
+            <div>&gt; Waiting for learner action...</div>
+          </div>
+          <div class="lab-actions">
+            <button class="primary" onclick="startBoot()">⏻ Power ON</button>
+            <button class="secondary" onclick="warmBoot()">↻ Restart / Warm Boot</button>
+            <button class="danger" onclick="shutdownSim()">■ Shut Down</button>
+          </div>
+          <div class="challenge-box">
+            <b>Mission:</b> Start the computer, observe each stage, then explain what changed from OFF to READY.
+          </div>
+        </div>
+      </div>
+
+      <div class="observe-grid">
+        <div><span>01</span><b>Startup</b><small>Power supplies the main components.</small></div>
+        <div><span>02</span><b>BIOS / POST</b><small>Initial checks are performed.</small></div>
+        <div><span>03</span><b>Loading OS</b><small>The operating system is loaded into memory.</small></div>
+        <div><span>04</span><b>Configuration</b><small>Drivers are loaded to help devices function.</small></div>
+      </div>
+    </section>
+
+    <section class="page" id="types">
+      <div class="section-head">
+        <div><span class="eyebrow">COMPARE</span><h2>Cold Boot vs Warm Boot</h2></div>
+        <span class="chip">Make the Connection</span>
+      </div>
+      <div class="compare">
+        <article class="type-card cold">
+          <div class="type-icon">⏻</div>
+          <span class="type-label">COLD BOOT</span>
+          <h3>Starting from OFF</h3>
+          <p>A cold boot (hard boot) happens when the computer is started from its initial/off state, such as by pressing the power button.</p>
+          <div class="example">Example: Computer is OFF → press Power → computer starts.</div>
+        </article>
+        <article class="type-card warm">
+          <div class="type-icon">↻</div>
+          <span class="type-label">WARM BOOT</span>
+          <h3>Restarting while ON</h3>
+          <p>A warm boot (soft boot) happens when a computer is restarted while it is already ON.</p>
+          <div class="example">Example: Computer is ON → Restart → computer boots again.</div>
+        </article>
+      </div>
+      <div class="decision-box">
+        <h3>⚡ Quick Decision</h3>
+        <p id="typeQuestion">The computer is OFF. You press the power button. What type of boot?</p>
+        <div class="choice-row">
+          <button onclick="typeAnswer('cold')">Cold Boot</button>
+          <button onclick="typeAnswer('warm')">Warm Boot</button>
+        </div>
+        <div class="feedback" id="typeFeedback"></div>
+        <button class="link-btn" onclick="newTypeQuestion()">Next situation →</button>
+      </div>
+    </section>
+
+    <section class="page" id="steps">
+      <div class="section-head">
+        <div><span class="eyebrow">SEQUENCE LAB</span><h2>Build the Boot Process</h2></div>
+        <span class="chip">Drag • Order • Explain</span>
+      </div>
+      <p class="intro">The provided module pages describe the boot process in stages. Put these four stages in the correct order, then explain what each stage does.</p>
+      <div class="sequence-board">
+        <div class="sequence-bank" id="sequenceBank"></div>
+        <div class="sequence-target" id="sequenceTarget">
+          <div class="drop-hint">Drop the stages here in order: 1 → 2 → 3 → 4</div>
+        </div>
+      </div>
+      <div class="sequence-actions">
+        <button class="primary" onclick="checkSequence()">✓ Check Order</button>
+        <button class="ghost" onclick="resetSequence()">↺ Reset</button>
+      </div>
+      <div class="sequence-feedback" id="sequenceFeedback"></div>
+
+      <div class="six-step-note">
+        <span>📘</span>
+        <div><b>Source note:</b> The supplied pages show Steps 1–4: Startup, BIOS/Power-On Self-Test, Loading of OS, and System Configuration. If your next module pages contain Steps 5–6, they can be added to this explorer without changing the activity.</div>
+      </div>
+    </section>
+
+    <section class="page" id="login">
+      <div class="section-head">
+        <div><span class="eyebrow">REAL-WORLD SKILLS</span><h2>Login • Log Out • Shut Down</h2></div>
+        <span class="chip">Practice Safely</span>
+      </div>
+      <div class="account-lab">
+        <div class="login-screen" id="loginScreen">
+          <div class="login-logo">C3<span>OS</span></div>
+          <div class="user-icon">👤</div>
+          <div class="login-form" id="loginForm">
+            <input id="username" placeholder="User name" autocomplete="off">
+            <input id="password" type="password" placeholder="Password">
+            <button onclick="loginUser()">LOG IN</button>
+            <small>Demo account: explorer / computer3</small>
+          </div>
+          <div class="logged-panel hidden" id="loggedPanel">
+            <h3>Welcome, Explorer!</h3>
+            <p>You are logged in.</p>
+            <button onclick="logoutUser()">↪ Log Out</button>
+            <button class="danger" onclick="shutdownAccount()">■ Shut Down</button>
+          </div>
+          <div class="account-status" id="accountStatus">LOCKED • Please log in</div>
+        </div>
+        <div class="skill-card">
+          <h3>Match the action</h3>
+          <div class="match-list">
+            <button onclick="matchAction('username')"><b>User Name</b><span>Computer knows me by this name.</span></button>
+            <button onclick="matchAction('password')"><b>Password</b><span>A secret word the computer and I know.</span></button>
+            <button onclick="matchAction('login')"><b>Logging In</b><span>I can do this when I enter the correct credentials.</span></button>
+            <button onclick="matchAction('logout')"><b>Log Out</b><span>When I finish using a computer, I do this.</span></button>
+            <button onclick="matchAction('shutdown')"><b>Shut Down</b><span>To turn off the computer, I do this.</span></button>
+          </div>
+          <div class="feedback" id="matchFeedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="games">
+      <div class="section-head">
+        <div><span class="eyebrow">CHALLENGE ZONE</span><h2>Show What You Discovered</h2></div>
+        <span class="chip">No Guessing • Think First</span>
+      </div>
+
+      <div class="game-tabs">
+        <button class="game-tab active" onclick="showGame('tf',this)">True / False</button>
+        <button class="game-tab" onclick="showGame('match',this)">Match Mission</button>
+        <button class="game-tab" onclick="showGame('quiz',this)">Mini Quiz</button>
+      </div>
+
+      <div class="game-panel active" id="game-tf">
+        <div class="game-progress"><span id="tfCount">1</span> / 5</div>
+        <h3 id="tfQuestion"></h3>
+        <div class="tf-buttons">
+          <button onclick="answerTF(true)">TRUE</button>
+          <button onclick="answerTF(false)">FALSE</button>
+        </div>
+        <div class="feedback" id="tfFeedback"></div>
+      </div>
+
+      <div class="game-panel" id="game-match">
+        <h3>Which term fits the clue?</h3>
+        <p id="matchClue">Computer knows me by this name.</p>
+        <div class="match-choices" id="matchChoices"></div>
+        <div class="feedback" id="gameMatchFeedback"></div>
+      </div>
+
+      <div class="game-panel" id="game-quiz">
+        <div class="quiz-card">
+          <span>MINI QUIZ</span>
+          <h3>Why is the operating system loaded during booting?</h3>
+          <button onclick="quizAnswer(0)">A. So the computer can execute commands and provide its operating environment.</button>
+          <button onclick="quizAnswer(1)">B. So the keyboard becomes a toy.</button>
+          <button onclick="quizAnswer(2)">C. So the monitor changes color.</button>
+          <div class="feedback" id="quizFeedback"></div>
+        </div>
+      </div>
+
+      <div class="badge-row">
+        <div class="badge locked" id="badgeExplorer">◉<span>BOOT EXPLORER</span></div>
+        <div class="badge locked" id="badgeThinker">◆<span>SMART THINKER</span></div>
+        <div class="badge locked" id="badgeReady">★<span>READY USER</span></div>
+      </div>
+    </section>
+
+    <section class="page" id="sources">
+      <div class="section-head">
+        <div><span class="eyebrow">BOOK EXPLORER</span><h2>Look • Notice • Connect</h2></div>
+        <span class="chip">Pages 43–46</span>
+      </div>
+      <p class="intro">These are the supplied module pages used to build this learning lab. Encourage learners to inspect the pictures and text, then return to the simulations to test their understanding.</p>
+      <div class="book-grid">
+        <figure><img src="book-page-43.png" alt="Computer 2 module page 43"><figcaption>Page 43 — Performance Standard & Concept of Booting</figcaption></figure>
+        <figure><img src="book-page-44.png" alt="Computer 2 module page 44"><figcaption>Page 44 — True or False activity</figcaption></figure>
+        <figure><img src="book-page-45.png" alt="Computer 2 module page 45"><figcaption>Page 45 — Discussion, booting and boot devices</figcaption></figure>
+        <figure><img src="book-page-46.png" alt="Computer 2 module page 46"><figcaption>Page 46 — Types and Steps of Booting</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="page" id="teacher">
+      <div class="section-head">
+        <div><span class="eyebrow">TEACHER MODE</span><h2>Facilitator Panel</h2></div>
+        <span class="chip">Guide • Don't Lecture</span>
+      </div>
+      <div class="facilitator-grid">
+        <article>
+          <span class="fac-icon">🎯</span><h3>Start with a mystery</h3>
+          <p>Ask: <b>“What do you think happens inside the computer after I press Power?”</b> Let learners predict before using the Boot Lab.</p>
+        </article>
+        <article>
+          <span class="fac-icon">🔎</span><h3>Ask learners to notice</h3>
+          <p>During the simulation, pause after each stage. Ask what changed on screen and why that change might be necessary.</p>
+        </article>
+        <article>
+          <span class="fac-icon">🗣️</span><h3>Make them explain</h3>
+          <p>Instead of giving the answer, use prompts: “What evidence did you see?” “What happens next?” “How do you know?”</p>
+        </article>
+        <article>
+          <span class="fac-icon">🤝</span><h3>Let peers coach</h3>
+          <p>Pair learners. One controls the simulation; the other is the “Computer Detective” who explains each stage.</p>
+        </article>
+        <article>
+          <span class="fac-icon">🧩</span><h3>Remediate through play</h3>
+          <p>Students who need support can revisit Vocabulary Dock, Cold vs Warm, then retry the sequence game.</p>
+        </article>
+        <article>
+          <span class="fac-icon">🏆</span><h3>Close with a demonstration</h3>
+          <p>Invite a learner to demonstrate start-up, identify the boot type, log in, log out, and explain safe shutdown.</p>
+        </article>
+      </div>
+      <div class="facilitator-script">
+        <h3>Suggested facilitation prompts</h3>
+        <div class="prompt-list">
+          <button onclick="copyPrompt(this)">“Predict: what happens first?”</button>
+          <button onclick="copyPrompt(this)">“What evidence did you observe?”</button>
+          <button onclick="copyPrompt(this)">“Is this a cold boot or warm boot? Why?”</button>
+          <button onclick="copyPrompt(this)">“Explain it to your partner without reading.”</button>
+          <button onclick="copyPrompt(this)">“What could happen if the OS were not loaded?”</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <footer>2 • STARTING UP THE COMPUTER • Interactive Learning Lab</footer>
+  <script src="script.js"></script>
+</body>
+</html>
